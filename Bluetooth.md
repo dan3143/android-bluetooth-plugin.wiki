@@ -25,7 +25,7 @@ public abstract class Bluetooth
 
 ## Properties
 #### Bluetooth.DefaultUUID
-The default UUID used by the server and client objects by the Android Plugin. It corresponds to the UUID of a serial port.
+The default UUID used by the server and client objects by the Android Plugin. It corresponds to the UUID of a serial port (`00001101-0000-1000-8000-00805F9B34FB`).
 ```c#
 public string DefaultUUID { get; }
 ```

@@ -22,6 +22,7 @@ public abstract class Bluetooth
 | [RequestEnableBluetooth](#bluetoothrequestenablebluetooth) | Request the user to enable the Bluetooth adapter |
 | [RequestEnableDiscoverability](#bluetoothrequestenablediscoverability) | Request the user to make the device discoverable for 300 seconds |
 | [SearchDevices](#bluetoothsearchdevices) | Starts an asynchronous operation to search for nearby Bluetooth devices |
+| [Stop](#bluetoothstop) | Stops all the connections and the server if it is running |
 
 ## Properties
 #### Bluetooth.DefaultUUID
@@ -89,6 +90,12 @@ This starts an asynchronous process of discovering devices. When a device is dis
 public void SearchDevices()
 ```
 
+#### Bluetooth.Stop
+This stops all the instance's threads from running: the thread accepting connections in a server, the thread in charge of connecting in a client, and the thread managing the connection.
+
+```c#
+public void Stop()
+```
 
 ## Constants
 #### Bluetooth.COULD_NOT_READ

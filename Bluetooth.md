@@ -1,46 +1,26 @@
-# Bluetooth
 This is the base class for `BluetoothServer` and `BluetoothClient`.
 
 ```c#
 public abstract class Bluetooth
 ```
 
-## Properties summary
-| Property | Meaning |
-|    --    |   --    |
-| [DefaultUUID](#bluetoothdefaultuuid) | The UUID used by default by servers and clients |
-| [IsBluetoothEnabled](#bluetoothisbluetoothenabled) | Indicates if the Bluetooth adapter is enabled |
-| [IsConnected](#bluetoothisconnected) | Indicates whether there's a connection or not |
-| [PlayerObject](#bluetoothplayerobject)| The name of the GameObject that the Bluetooth data is being sent to |
-| [ServerObject](#bluetoothserverobject) | The name of the GameObject that the Bluetooth status is being sent to |
-
 ## Methods summary
 | Method | Action |
 |   --   |   --   |
-| [GetBondedDevices](#bluetoothgetbondeddevices) | Returns a list with the devices paired with the device |
-| [GetDisdoveredDevices](#bluetoothgetdiscovereddevices) | Returns a list with the current discovered devices |
-| [RequestEnableBluetooth](#bluetoothrequestenablebluetooth) | Request the user to enable the Bluetooth adapter |
-| [RequestEnableDiscoverability](#bluetoothrequestenablediscoverability) | Request the user to make the device discoverable for 300 seconds |
-| [SearchDevices](#bluetoothsearchdevices) | Starts an asynchronous operation to search for nearby Bluetooth devices |
-| [Stop](#bluetoothstop) | Stops all the connections and the server if it is running |
+| [GetBondedDevices()](#bluetoothgetbondeddevices) | Returns a list with the devices paired with the device |
+| [GetDevice(string)](bluetoothgetdevicestring) | Gets the device of the specified MAC address |
+| [GetDiscoveredDevices()](#bluetoothgetdiscovereddevices) | Returns a list with the current discovered devices |
+| [GetSerialUUID()](#bluetoothgetserialuuid) | Returns the UUID of a serial port |
+| [RequestEnableBluetooth()](#bluetoothrequestenablebluetooth) | Request the user to enable the Bluetooth adapter 
+| [RequestEnableDiscoverability()](#bluetoothrequestenablediscoverability) | Request the user to make the device discoverable for 300 seconds |
+| [SearchDevices()](#bluetoothsearchdevices) | Starts an asynchronous operation to search for nearby Bluetooth devices |
 
 ## Properties
-#### Bluetooth.DefaultUUID
-The default UUID used by the server and client objects by the Android Plugin. It corresponds to the UUID of a serial port (`00001101-0000-1000-8000-00805F9B34FB`).
-```c#
-public string DefaultUUID { get; }
-```
 
-#### Bluetooth.IsBluetoothEnabled
+#### Bluetooth.IsEnabled
 Indicates whether the Bluetooth adapter is enabled or not.
 ```c#
-public bool IsBluetoothEnabled { get; }
-```
-
-#### Bluetooth.IsConnected
-Indicates whether the socket is connected or not.
-```c#
-public bool IsConnected { get; }
+public static bool IsEnabled { get; }
 ```
 
 #### Bluetooth.PlayerObject
@@ -58,43 +38,49 @@ public string ServerObject { get; set; }
 ```
 
 ## Methods
-#### Bluetooth.GetBondedDevices
+#### Bluetooth.GetBondedDevices()
 Returns a list of the devices paired to the current device.
 
 ```c#
-public Device GetBondedDevices()
+public static List<BluetoothDevice> GetBondedDevices()
 ```
 
-#### Bluetooth.GetDiscoveredDevices
+#### Bluetooth.GetDevice(string)
+Gets the device of the specified MAC address.
+
+```c#
+public static BluetoothDevice GetDiscoveredDevices(string)
+```
+
+#### Bluetooth.GetDiscoveredDevices()
 Returns a list of the current discovered devices. This list starts to fill after [SearchDevices()] is called.
 ```c#
-public Device GetDiscoveredDevices()
+public static List<BluetoothDevice> GetDiscoveredDevices()
 ```
 
-#### Bluetooth.RequestEnableBluetooth
+#### Bluetooth.GetSerialUUID()
+Returns the UUID of a serial port.
+```c#
+public static string GetSerialUUID()
+```
+
+#### Bluetooth.RequestEnableBluetooth()
 This shows the user a messagebox requesting to enable Bluetooth.
 ```c#
 public void RequestEnableBluetooth()
 ```
 
-#### Bluetooth.RequestEnableDiscoverability
+#### Bluetooth.RequestEnableDiscoverability()
 This shows the user a messagebox requesting to make the device discoverable for 300 seconds.
 ```c#
 public void RequestEnableDiscoverability()
 ```
 
-#### Bluetooth.SearchDevices
+#### Bluetooth.SearchDevices()
 This starts an asynchronous process of discovering devices. When a device is discovered, the [ServerObject](#bluetoothserverobject) receives the message `"bluetooth.found.device"`, where _device_ is the MAC Address of the device found.
 
 ```c#
-public void SearchDevices()
-```
-
-#### Bluetooth.Stop
-This stops all the instance's threads from running: the thread accepting connections in a server, the thread in charge of connecting in a client, and the thread managing the connection.
-
-```c#
-public void Stop()
+public static void SearchDevices()
 ```
 
 ## Constants

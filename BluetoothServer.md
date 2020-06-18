@@ -62,6 +62,9 @@ public void Start(string, string)
 #### BluetoothServer.Stop()
 Closes the server socket from listening and closes all the current connections.
 
+```c#
+public void Stop()
+```
 
 
 ## Constants

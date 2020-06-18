@@ -79,3 +79,10 @@ A message sent to the [Server Object](Bluetooth#bluetoothserverobject) indicatin
 public const string COULD_NOT_CONNECT = "server.error.COULD_NOT_CONNECT";
 ```
 
+#### BluetoothServer.NOT_LISTENING
+A message sent to the [Server Object](Bluetooth#bluetoothserverobject) indicating that the server is not listening for incoming connections anymore.
+
+```c#
+public const string COULD_NOT_CONNECT = "server.not_listening";
+```
+

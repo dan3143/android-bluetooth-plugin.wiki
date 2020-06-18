@@ -1,4 +1,3 @@
-# BluetoothServer
 This class represents a BluetoothServer that can listen for incoming connections.
 ```c#
 public class BluetoothServer: Bluetooth

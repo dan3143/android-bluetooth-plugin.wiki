@@ -5,28 +5,64 @@ This class represents a BluetoothServer that waits for one connection and then c
 public class BluetoothServer: Bluetooth
 ```
 
+## Method overview
+| Method | Action |
+|   --   |   --   |
+| [SendTo(string, string)](#bluetoothserversendtostring-string) | Sends the message in the first argument to the device with the address of the second argument |
+| [SendToAll(string)](#bluetoothserversendtoallstring) | Sends the message in the argument to all the devices connected to the server |
+| [SetMaxConnections(int)](#bluetoothserversetmaxconnectionsint) | Set the maximum number of connections allowed by the server (can't be more than 5) |
+| [Start()](#bluetoothserverstart) | Starts a Bluetooth server with the UUID of a serial port and the SDP Service name "BluetoothServer"
+| [Start(string)](#bluetoothserverstartstring) | Starts a Bluetooth server with the UUID of a serial port, and the SDP Service name specified as the argument |
+| [Start(string, string)](#bluetoothserverstartstring-string) | Starts a  Bluetooth server with the UUID specified in the first argument and the SDP Service name specified in the second argument |
+| [Stop()](#bluetoothserverstop) | Stops listening and closes all the connections |
+
 ## Methods
+#### BluetoothServer.SetMaxConnections(int)
+Set the maximum number of connections allowed by the server. If the argument is more than 5, it will be ignored and 5 will be used instead.
+
+```c#
+public void SetMaxConnections(int)
+```
+
+#### BluetoothServer.SendTo(string, string)
+Sends the message in the first argument to the device with the address of the second argument.
+
+```c#
+public void SendTo(string, string)
+```
+
+#### BluetoothServer.SendToAll(string)
+Sends the message in the argument to all the devices connected to the server.
+
+```c#
+public void SendToAll(string)
+```
+
 #### BluetoothServer.Start()
-Starts a server with the name "Serial port" and [the default UUID](Bluetooth#bluetoothdefaultuuid).
+Starts a Bluetooth server with the [UUID of a serial port](Bluetooth#bluetoothdefaultuuid) and the SDP Service name "BluetoothServer".
 
 ```c#
 public void Start()
 ```
 
 #### BluetoothServer.Start(string)
-Starts a server which name is the first parameter, and the uuid is [the default UUID](Bluetooth#bluetoothdefaultuuid).
+Starts a Bluetooth server with the [UUID of a serial port](Bluetooth#bluetoothdefaultuuid), and the SDP Service name specified as the argument.
 
 ```c#
 public void Start(string)
 ```
 
-
 #### BluetoothServer.Start(string, string)
-Starts a server which name is the first parameter, and the uuid is the second parameter.
+Starts a  Bluetooth server with the UUID specified in the first argument and the SDP Service name specified in the second argument
 
 ```c#
 public void Start(string, string)
 ```
+
+#### BluetoothServer.Stop()
+Closes the server socket from listening and closes all the current connections.
+
+
 
 ## Constants
 #### BluetoothServer.COULD_NOT_LISTEN

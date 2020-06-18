@@ -1,4 +1,3 @@
-# Device
 Represents a Bluetooth device.
 ```c#
 public struct BluetoothDevice

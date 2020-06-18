@@ -37,14 +37,14 @@ public void SendToAll(string)
 ```
 
 #### BluetoothServer.Start()
-Starts a Bluetooth server with the [UUID of a serial port](Bluetooth#bluetoothdefaultuuid) and the SDP Service name "BluetoothServer".
+Starts a Bluetooth server with the [UUID of a serial port](Bluetooth#bluetoothgetserialuuid) and the SDP Service name "BluetoothServer".
 
 ```c#
 public void Start()
 ```
 
 #### BluetoothServer.Start(string)
-Starts a Bluetooth server with the [UUID of a serial port](Bluetooth#bluetoothdefaultuuid), and the SDP Service name specified as the argument.
+Starts a Bluetooth server with the [UUID of a serial port](Bluetooth#bluetoothgetserialuuid), and the SDP Service name specified as the argument.
 
 ```c#
 public void Start(string)

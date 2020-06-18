@@ -1,6 +1,5 @@
 # BluetoothServer
-This class represents a BluetoothServer that waits for one connection and then closes its socket. In the future it is likely that it will accept more than one connection.
-
+This class represents a BluetoothServer that can listen for incoming connections.
 ```c#
 public class BluetoothServer: Bluetooth
 ```

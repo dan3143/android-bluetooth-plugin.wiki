@@ -1,4 +1,4 @@
-When something happens, a message is sent to the `OnMessage(string)` method of the [ServerObject](Bluetooth#ServerObject). Although it is called ServerObject, it can receive messages about the state of the Bluetooth adapter or the clients. The name of this property is likely to change in the future.
+When something happens, a message is sent to the `OnMessage(string)` method of the [ServerObject](Bluetooth#bluetoothserverobject). Although it is called ServerObject, it can receive messages about the state of the Bluetooth adapter or the clients. The name of this property is likely to change in the future.
 
 | Message | Meaning |
 |   --    |    --   |

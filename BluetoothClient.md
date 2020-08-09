@@ -2,6 +2,28 @@ This class represents a BluetoothClient.
 ```c#
 public static BluetoothClient: Bluetooth
 ```
+## Events
+#### BluetoothClient.Connected
+Raised when the client successfully connects to a server. 
+```c#
+public event EventHandler Connected
+```
+It receives a `ClientConnectedEventArgs` as the event arguments, which has the following fields:
+
+* `string ServerAddress`: The address of the server the client connected to.
+
+
+#### BluetoothClient.ConnectionLost
+Raised when the connection to the server is lost. It does not receive arguments.
+```c#
+public event EventHandler ConnectionLost
+```
+
+#### BluetoothClient.Disconnected
+Raised when the client disconnects from the server.
+```c#
+public event EventHandler Disconnected
+```
 
 ## Methods
 #### BluetoothClient.Connect(string)

@@ -19,7 +19,7 @@ public abstract class Bluetooth
 #### Bluetooth.MessageReceived
 Raised when a message is received.
 ```c#
-public event EventHandler<MessageReceivedEventArgs> MessageReceived
+public event EventHandler<MessageReceivedEventArgs> MessageReceived;
 ```
 It takes a `MessageReceivedEventArgs` as the event arguments, which has the following fields:
 * `BluetoothDevice Sender`: who sent the message.

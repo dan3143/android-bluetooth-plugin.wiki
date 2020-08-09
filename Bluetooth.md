@@ -8,12 +8,39 @@ public abstract class Bluetooth
 | Method | Action |
 |   --   |   --   |
 | [GetBondedDevices()](#bluetoothgetbondeddevices) | Returns a list with the devices paired with the device |
-| [GetDevice(string)](bluetoothgetdevicestring) | Gets the device of the specified MAC address |
+| [GetDevice(string)](#bluetoothgetdevicestring) | Gets the device of the specified MAC address |
 | [GetDiscoveredDevices()](#bluetoothgetdiscovereddevices) | Returns a list with the current discovered devices |
 | [GetSerialUUID()](#bluetoothgetserialuuid) | Returns the UUID of a serial port |
 | [RequestEnableBluetooth()](#bluetoothrequestenablebluetooth) | Request the user to enable the Bluetooth adapter 
 | [RequestEnableDiscoverability()](#bluetoothrequestenablediscoverability) | Request the user to make the device discoverable for 300 seconds |
 | [SearchDevices()](#bluetoothsearchdevices) | Starts an asynchronous operation to search for nearby Bluetooth devices |
+
+## Events
+#### Bluetooth.MessageReceived
+Raised when a message is received.
+```c#
+public event EventHandler<MessageReceivedEventArgs> MessageReceived
+```
+It takes a `MessageReceivedEventArgs` as the event arguments, which has the following fields:
+* `BluetoothDevice Sender`: who sent the message.
+* `string message`: the message sent.
+
+#### Bluetooth.ModeChanged
+Raised when the bluetooth discoverability is changed.
+```c#
+public event EventHandler<BluetoothModeChangedEventArgs> ModeChanged;
+```
+`BluetoothModeChangedEventArgs` has the following fields:
+* `BluetoothMode mode`: the new discoverability mode (Possible values are BluetoothMode.NONE, BluetoothMode.DISCOVERABLE, BluetoothMode.CONNECTABLE)
+
+#### Bluetooth.StateChanged
+Raised when the state of the Bluetooth adapter is changed.
+```c#
+public event EventHandler<BluetoothStateChangedEventArgs> StateChanged;
+```
+`BluetoothStateChangedEventArgs` has the following fields:
+
+* `bool IsOn`: whether the BluetoothAdapter is on.
 
 ## Properties
 

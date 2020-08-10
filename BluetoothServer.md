@@ -23,15 +23,21 @@ public event EventHandler<ServerStateChangedEventArgs> ServerStateChanged;
 `ServerStateChangedEventArgs` has the following fields:
 * `ServerState state`: the new state of the server. Possible values are ServerState.LISTENING, ServerState.NOT_LISTENING, ServerState.STOPPED.
 
-#### BluetoothServer.DeviceStatusChanged
-Raised when the state of a device connected to the server changes.
+#### BluetoothServer.ClientConnected
+Raised when a client connects to the server.
 ```c#
-public event EventHandler<DeviceStateChangedEventArgs> DeviceStatusChanged;
+public event EventHandler<DeviceInfoChangedEventArgs> ClientConnected;
 ```
 `DeviceStateChangedEventArgs` has the following fields:
-* `BluetoothDevice Device`: the device that changed its state.
-* `bool IsConnected`: whether the device is connected to the server or not.
+* `BluetoothDevice Device`: the device of the client that connected.
 
+
+#### BluetoothServer.ClientDisconnected
+Raised when a client disconnects to the server.
+```c#
+public event EventHandler<DeviceInfoChangedEventArgs> ClientDisconnected;
+```
+### 
 ## Methods
 #### BluetoothServer.SetMaxConnections(int)
 Set the maximum number of connections allowed by the server. If the argument is more than 5, it will be ignored and 5 will be used instead.

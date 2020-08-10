@@ -14,6 +14,24 @@ public class BluetoothServer: Bluetooth
 | [Start(string, string)](#bluetoothserverstartstring-string) | Starts a  Bluetooth server with the UUID specified in the first argument and the SDP Service name specified in the second argument |
 | [Stop()](#bluetoothserverstop) | Stops listening and closes all the connections |
 
+## Events
+#### BluetoothServer.ServerStateChanged
+Raised when the server state changes.
+```c#
+public event EventHandler<ServerStateChangedEventArgs> ServerStateChanged;
+```
+`ServerStateChangedEventArgs` has the following fields:
+* `ServerState state`: the new state of the server. Possible values are ServerState.LISTENING, ServerState.NOT_LISTENING, ServerState.STOPPED.
+
+#### BluetoothServer.DeviceStatusChanged
+Raised when the state of a device connected to the server changes.
+```c#
+public event EventHandler<DeviceStateChangedEventArgs> DeviceStatusChanged;
+```
+`DeviceStateChangedEventArgs` has the following fields:
+* `BluetoothDevice Device`: the device that changed its state.
+* `bool IsConnected`: whether the device is connected to the server or not.
+
 ## Methods
 #### BluetoothServer.SetMaxConnections(int)
 Set the maximum number of connections allowed by the server. If the argument is more than 5, it will be ignored and 5 will be used instead.

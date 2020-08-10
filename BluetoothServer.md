@@ -47,10 +47,10 @@ public void SetMaxConnections(int)
 ```
 
 #### BluetoothServer.SendTo(string, string)
-Sends the message in the first argument to the device with the address of the second argument.
+Sends the message in the second argument to the device with the address of the first argument.
 
 ```c#
-public void SendTo(string, string)
+public void SendTo(string address, string message)
 ```
 
 #### BluetoothServer.SendToAll(string)
